@@ -6,13 +6,13 @@ Dashboard ⚙️: [https://useglyph.io/](https://useglyph.io/)
 
 Documentation 📝: [https://docs.useglyph.io/](https://docs.useglyph.io/)
 
-## Wallet compatibility (2.3.1)
+## Wallet compatibility (2.3.5)
 
 The development matrix uses wagmi `2.19.5`, viem `2.57.8`, RainbowKit `2.2.11`,
-Privy React `3.51.3`, Privy wagmi `4.0.20`, and Relay SDK `3.2.0`.
+Privy React `3.52.1`, Privy wagmi `4.0.20`, and Relay SDK `3.2.0`.
 Keep the app's Relay version aligned when passing `RelayChain` values to Glyph.
 Privy's internal adapters accept viem `^2.57.8`; do not force a global viem override.
-The earlier Privy range below `3.49.0` remains supported. Versions `3.49.0` through
+The earlier Privy range below `3.49.0` remains supported, as is `3.51.3` through `3.52.x`. Versions `3.49.0` through
 `3.51.2` remain excluded. Explicitly non-signable wallets are not selected as signers;
 legacy accounts without the capability field retain their existing behavior.
 

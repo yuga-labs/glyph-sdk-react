@@ -165,9 +165,10 @@ The current full-workspace `pnpm audit --json` reports 4 high, 10 moderate,
 2 low, and no critical findings. This is a dated registry observation, not a
 clean-audit claim or a comparison against the earlier PR128 counts.
 Upstream-constrained Zod 3 and exact Dynamic Zod `4.0.5` remain unresolved.
-The Dynamic exact MetaMask SDK `0.33.0` and Jayson major-1 stream-json constraint
-remain unchanged. The affected MetaMask advisory's malicious debug `4.4.2` is
-absent from the lock, but the SDK is not marked patched or ignored.
+The Dynamic exact MetaMask SDK and communication layer are now both `0.33.1`;
+the Jayson major-1 stream-json constraint remains unchanged. The affected
+MetaMask advisory's malicious debug `4.4.2` is absent from the lock, but the SDK
+is not marked patched or ignored.
 Other remaining advisories still require separate compatible fixes or upstream
 migration. No audit suppression is added.
 
@@ -438,3 +439,21 @@ Primary references: [Privy React changes](https://docs.privy.io/changelogs/react
 and [API-base metadata](https://registry.npmjs.org/@privy-io/api-base/2.0.0).
 Authenticated staging checks and standalone public-workspace builds remain
 required before publication.
+
+## Privy 3.52 compatibility (2.3.5)
+
+The development matrix advances Privy React to `3.52.1`; Privy wagmi `4.0.20`,
+cross-app-connect `0.7.6`, and the direct viem `2.57.8` pin are unchanged.
+Privy React keeps its own nested viem `2.57.17`. The public peer range now ends
+below `3.53.0`; `3.49.0` through `3.51.2` stay excluded.
+
+Privy now requires styled-components `^6.6.0`. Version `6.7.0` has no PostCSS
+dependency. The Dynamic example declares eventemitter3 `5.0.1`, the exact peer
+of its wagmi connector, which Privy's dependency tree no longer selects for it.
+
+## ws CVE-2026-140009
+
+Parent-scoped workspace overrides move ws `7.5.13` to `7.5.14`, and `8.21.0` and
+`8.22.0` to `8.23.0`, in the private and public-source locks. An unscoped `ws`
+selector also rewrites the `*` peers of isows and isomorphic-ws. Existing npm installations do
+not inherit these overrides; consumers must check their own ws resolutions.
